@@ -469,9 +469,12 @@
       opt.textContent = t.name;
       themeSelect.appendChild(opt);
     });
+    const params = new URLSearchParams(location.search);
+    const paramTheme = params.get('theme');
     const saved = (() => { try { return localStorage.getItem(THEME_KEY); } catch (_) { return null; } })();
     const defaultId = 'tokyo-night';
-    const initialId = themes.find(t => t.id === saved) ? saved : defaultId;
+    const picked = paramTheme && themes.find(t => t.id === paramTheme) ? paramTheme : null;
+    const initialId = picked || (themes.find(t => t.id === saved) ? saved : defaultId);
     themeSelect.value = initialId;
     const initialTheme = themes.find(t => t.id === initialId) || themes[0];
     if (initialTheme) applyTheme(initialTheme);
