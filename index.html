@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Omaclock</title>
+  <meta name="description" content="Omaclock — horloge, chronomètre et minuteur dans le style Tokyo Night / Omarchy.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Fond wallpaper Tokyo Night -->
+  <div class="wallpaper" aria-hidden="true">
+    <img src="assets/bg.webp" alt="" class="wallpaper-img">
+    <div class="wallpaper-overlay"></div>
+  </div>
+
+  <!-- Barre du haut (façon bar Omarchy) -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <img src="assets/omarchy.png" alt="Omarchy" class="logo-mark">
+      <span class="site-name" data-i18n="site.name">omaclock</span>
+    </div>
+
+    <!-- Gestionnaire de pages (façon workspaces Omarchy) -->
+    <nav class="page-manager" aria-label="Pages">
+      <button class="ws active" data-page="home" data-index="1">1</button>
+      <button class="ws" data-page="about" data-index="2">2</button>
+      <button class="ws" data-page="contact" data-index="3">3</button>
+      <button class="ws" data-page="desktop" data-index="4" title="Sommaire" data-i18n-title="page.desktop">4</button>
+    </nav>
+
+    <div class="topbar-right">
+      <div class="theme-picker">
+        <label class="theme-picker-label" for="theme-select" data-i18n="theme.label">thème</label>
+        <select id="theme-select" class="theme-select" aria-label="Choisir un thème Omarchy">
+          <option value="tokyo-night">tokyo night</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <!-- Zone bureau : la "fenêtre" page -->
+  <main class="desktop">
+    <section class="window" id="window" aria-live="polite">
+      <!-- Barre de titre de la fenêtre (façon terminal) -->
+      <div class="window-bar">
+        <div class="window-bar-left">
+          <span class="window-dot"></span>
+          <span class="window-title" id="window-title">
+            <span id="window-title-text" data-i18n="page.home">horloge</span>
+          </span>
+        </div>
+        <div class="window-bar-right">
+          <span class="window-meta" id="window-meta">1 / 3</span>
+        </div>
+      </div>
+
+      <!-- Contenu de la page (change selon la "page" active) -->
+      <div class="window-body">
+                <!-- PAGE 1 : Horloge -->
+        <article class="page active" id="page-home">
+          <div class="clock-page">
+            <p class="clock-label" data-i18n="home.label">heure locale</p>
+            <div class="clock-display" id="clock-display">
+              <span id="clock-hh">00</span><span class="clock-sep">:</span><span id="clock-mm">00</span><span class="clock-sep sec">:</span><span id="clock-ss" class="clock-seconds">00</span>
+            </div>
+            <p class="clock-date" id="clock-date">—</p>
+            <div class="clock-meta">
+              <div class="clock-meta-item">
+                <span class="clock-meta-key" data-i18n="home.timezone">fuseau</span>
+                <span class="clock-meta-val" id="clock-tz">—</span>
+              </div>
+              <div class="clock-meta-item">
+                <span class="clock-meta-key" data-i18n="home.week">semaine</span>
+                <span class="clock-meta-val" id="clock-week">—</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- PAGE 2 : Chronomètre -->
+        <article class="page" id="page-about">
+          <div class="clock-page">
+            <p class="clock-label" data-i18n="sw.label">chronomètre</p>
+            <div class="clock-display stopwatch-display" id="sw-display">
+              <span id="sw-mm">00</span><span class="clock-sep">:</span><span id="sw-ss">00</span><span class="clock-sep sec">.</span><span id="sw-ms" class="clock-seconds">00</span>
+            </div>
+            <p class="clock-date" id="sw-status" data-i18n="sw.ready">prêt</p>
+            <div class="actions clock-actions">
+              <button class="btn-primary" id="sw-start" data-i18n="sw.start">Démarrer</button>
+              <button class="btn-ghost" id="sw-lap" data-i18n="sw.lap">Tour</button>
+              <button class="btn-ghost" id="sw-reset" data-i18n="sw.reset">Réinitialiser</button>
+            </div>
+            <div class="laps" id="sw-laps" aria-live="polite"></div>
+          </div>
+        </article>
+
+        <!-- PAGE 3 : Minuteur -->
+        <article class="page" id="page-contact">
+          <div class="clock-page">
+            <p class="clock-label" data-i18n="timer.label">minuteur</p>
+            <div class="clock-display timer-display" id="timer-display">
+              <span id="timer-hh">00</span><span class="clock-sep">:</span><span id="timer-mm">05</span><span class="clock-sep sec">:</span><span id="timer-ss" class="clock-seconds">00</span>
+            </div>
+            <p class="clock-date" id="timer-status" data-i18n="timer.ready">prêt</p>
+            <div class="timer-presets">
+              <button class="btn-ghost timer-preset" data-minutes="1">1 min</button>
+              <button class="btn-ghost timer-preset" data-minutes="5">5 min</button>
+              <button class="btn-ghost timer-preset" data-minutes="10">10 min</button>
+              <button class="btn-ghost timer-preset" data-minutes="25">25 min</button>
+            </div>
+            <div class="actions clock-actions">
+              <button class="btn-primary" id="timer-start" data-i18n="timer.start">Démarrer</button>
+              <button class="btn-ghost" id="timer-reset" data-i18n="timer.reset">Réinitialiser</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Vue d'ensemble (page 4) : pages côte à côte -->
+        <!-- Vue d'ensemble (page 4) : pages côte à côte -->
+    <section class="overview" id="overview" aria-label="Vue d'ensemble des pages" hidden>
+      <button class="overview-card" data-goto="home">
+        <div class="overview-window">
+          <div class="overview-bar">
+            <span class="overview-dot"></span>
+            <span class="overview-title" data-i18n="page.home">horloge</span>
+          </div>
+          <div class="overview-body">
+            <p class="overview-heading" data-i18n-html="home.ov.title">Oma<span class="accent">clock</span>.</p>
+            <p class="overview-text" data-i18n="home.ov.text">L’heure actuelle, la date et ton fuseau horaire.</p>
+          </div>
+        </div>
+      </button>
+
+      <button class="overview-card" data-goto="about">
+        <div class="overview-window">
+          <div class="overview-bar">
+            <span class="overview-dot"></span>
+            <span class="overview-title" data-i18n="page.about">chronomètre</span>
+          </div>
+          <div class="overview-body">
+            <p class="overview-heading" data-i18n-html="sw.ov.title">Chrono<span class="accent">mètre</span>.</p>
+            <p class="overview-text" data-i18n="sw.ov.text">Mesure le temps avec départ, pause et tours.</p>
+          </div>
+        </div>
+      </button>
+
+      <button class="overview-card" data-goto="contact">
+        <div class="overview-window">
+          <div class="overview-bar">
+            <span class="overview-dot"></span>
+            <span class="overview-title" data-i18n="page.contact">minuteur</span>
+          </div>
+          <div class="overview-body">
+            <p class="overview-heading" data-i18n-html="timer.ov.title">Minu<span class="accent">teur</span>.</p>
+            <p class="overview-text" data-i18n="timer.ov.text">Compte à rebours avec des préréglages rapides.</p>
+          </div>
+        </div>
+      </button>
+
+      <div class="sites-dock">
+        <p class="sites-dock-label" data-i18n="dock.label">sites</p>
+        <div class="sites-grid">
+      <a class="site-card current" href="../omaclock/index.html">
+        <div class="site-card-bar">
+          <span class="overview-dot"></span>
+          <span class="overview-title">Omaclock</span>
+        </div>
+        <div class="site-card-body">
+          <p class="site-card-name">Omaclock</p>
+          <p class="site-card-desc">Horloge / chrono / minuteur</p>
+        </div>
+      </a>
+      <a class="site-card" href="../omatype/index.html">
+        <div class="site-card-bar">
+          <span class="overview-dot"></span>
+          <span class="overview-title">Omatype</span>
+        </div>
+        <div class="site-card-body">
+          <p class="site-card-name">Omatype</p>
+          <p class="site-card-desc">Texte en ASCII art</p>
+        </div>
+      </a>
+      <a class="site-card" href="../omacalc/index.html">
+        <div class="site-card-bar">
+          <span class="overview-dot"></span>
+          <span class="overview-title">Omacalc</span>
+        </div>
+        <div class="site-card-body">
+          <p class="site-card-name">Omacalc</p>
+          <p class="site-card-desc">Calculatrice</p>
+        </div>
+      </a>
+      <a class="site-card" href="../omanote/index.html">
+        <div class="site-card-bar">
+          <span class="overview-dot"></span>
+          <span class="overview-title">Omanote</span>
+        </div>
+        <div class="site-card-body">
+          <p class="site-card-name">Omanote</p>
+          <p class="site-card-desc">Notes</p>
+        </div>
+      </a>
+      <a class="site-card" href="../omatodo/index.html">
+        <div class="site-card-bar">
+          <span class="overview-dot"></span>
+          <span class="overview-title">Omatodo</span>
+        </div>
+        <div class="site-card-body">
+          <p class="site-card-name">Omatodo</p>
+          <p class="site-card-desc">Todo list</p>
+        </div>
+      </a>
+      <a class="site-card" href="../omapass/index.html">
+        <div class="site-card-bar">
+          <span class="overview-dot"></span>
+          <span class="overview-title">Omapass</span>
+        </div>
+        <div class="site-card-body">
+          <p class="site-card-name">Omapass</p>
+          <p class="site-card-desc">Générateur de mots de passe</p>
+        </div>
+      </a>
+      <a class="site-card" href="../omacount/index.html">
+        <div class="site-card-bar">
+          <span class="overview-dot"></span>
+          <span class="overview-title">Omacount</span>
+        </div>
+        <div class="site-card-body">
+          <p class="site-card-name">Omacount</p>
+          <p class="site-card-desc">Compteur</p>
+        </div>
+      </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/themes.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
